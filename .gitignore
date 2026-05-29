@@ -1,0 +1,36 @@
+# Environment variables
+.env
+
+# Mac system files
+.DS_Store
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Airflow files
+logs/
+airflow.db
+airflow.cfg
+
+# ChromaDB local storage
+vectordb/chroma_db/
+
+# Raw downloaded documents
+ingestion/raw_filings/
+
+# dbt generated files
+target/
+dbt_packages/
+
+# FastAPI cache
+__pycache__/
+
+# Ollama models (too large for GitHub)
+*.gguf
+*.bin
