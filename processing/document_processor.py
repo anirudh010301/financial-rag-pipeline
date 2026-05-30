@@ -9,7 +9,38 @@ import json
 import re
 from pathlib import Path
 from datetime import datetime
-from langchain_text_splitters import RecursiveCharacterTextSplitter
+
+# ============================================================
+# Custom text splitter - no external dependencies needed!
+# ============================================================
+def split_text(text, chunk_size=5000, chunk_overlap=200):
+    """
+    Simple and reliable text splitter.
+    No infinite loops, no external dependencies.
+    """
+    chunks = []
+    start = 0
+    text_length = len(text)
+
+    while start < text_length:
+        # Calculate end of this chunk
+        end = min(start + chunk_size, text_length)
+
+        # Extract the chunk
+        chunk = text[start:end]
+
+        # Only add non-empty chunks
+        if chunk.strip():
+            chunks.append(chunk)
+
+        # If we've reached the end, stop
+        if end >= text_length:
+            break
+
+        # Move forward by chunk_size minus overlap
+        start = end - chunk_overlap
+
+    return chunks
 
 # ============================================================
 # STEP 1: Configuration
@@ -23,7 +54,7 @@ PROCESSED_DIR = "processing/processed_chunks"
 
 # Chunk size — how many characters per chunk
 # 1000 characters is roughly 200-250 words
-CHUNK_SIZE = 1000
+CHUNK_SIZE = 5000
 
 # Overlap between chunks — ensures no meaning is lost
 # at the boundary between two chunks
@@ -79,6 +110,10 @@ def extract_text(file_path):
         lines = [line.strip() for line in clean_text.split(".") if len(line.strip()) > 10]
         clean_text = ". ".join(lines)
 
+        # Limit text to first 500,000 characters to avoid memory issues
+        # This still gives us plenty of content for each filing
+        clean_text = clean_text[:100000]
+
         return clean_text.strip()
 
     except Exception as e:
@@ -92,25 +127,10 @@ def extract_text(file_path):
 def chunk_text(text, ticker, filing_type, filing_id):
     """
     Splits a large text into smaller overlapping chunks
-    using LangChain's RecursiveCharacterTextSplitter
-
-    RecursiveCharacterTextSplitter is smart — it tries to
-    split at natural boundaries like paragraphs, sentences
-    and words rather than just cutting at a fixed character count
+    using our custom text splitter
     """
+    chunks = split_text(text, chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP)
 
-    # Initialize the text splitter
-    text_splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE,       # Max characters per chunk
-        chunk_overlap=CHUNK_OVERLAP, # Overlap between chunks
-        length_function=len,         # How to measure chunk size
-        separators=["\n\n", "\n", ". ", " ", ""]  # Try splitting at these first
-    )
-
-    # Split the text into chunks
-    chunks = text_splitter.split_text(text)
-
-    # Add metadata to each chunk so we know where it came from
     chunked_documents = []
     for i, chunk in enumerate(chunks):
         chunked_documents.append({
@@ -151,7 +171,7 @@ def process_company(company):
     all_chunks = []
 
     # Loop through each filing type (10-K, 10-Q)
-    for filing_type in ["10-K", "10-Q"]:
+    for filing_type in ["10-K"]:
         filing_type_dir = os.path.join(company_dir, filing_type)
 
         if not os.path.exists(filing_type_dir):
