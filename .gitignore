@@ -34,3 +34,6 @@ __pycache__/
 # Ollama models (too large for GitHub)
 *.gguf
 *.bin
+
+# Processed chunks - too large for GitHub
+processing/processed_chunks/
