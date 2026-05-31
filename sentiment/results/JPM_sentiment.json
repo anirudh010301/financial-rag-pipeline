@@ -1,0 +1,55 @@
+{
+  "ticker": "JPM",
+  "company_name": "JPMorgan Chase & Co.",
+  "sector": "Banking",
+  "overall_sentiment": "neutral",
+  "average_score": 0.01,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a technical disclosure of financial information, lacking any language that would suggest a positive or negative sentiment towards JPMorgan Chase & Co.'s financial performance or prospects.",
+      "chunk_id": "JPM_10-K_0001628280-26-008131_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard disclosure of financial instruments and fair value measurements, lacking any language that would suggest a positive or negative tone.",
+      "chunk_id": "JPM_10-K_0001628280-26-008131_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a technical disclosure of fair value measurements and inputs, lacking any explicit financial implications or sentiment-inducing language.",
+      "chunk_id": "JPM_10-K_0001628280-26-008131_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard disclosure of fair value measurements, without any language that suggests positive or negative financial implications.",
+      "chunk_id": "JPM_10-K_0001628280-26-008131_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and valuation methods, without expressing any overtly positive or negative sentiments about JPMorgan Chase & Co.'s performance or prospects.",
+      "chunk_id": "JPM_10-K_0001628280-26-008131_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:51:49.371239"
+}

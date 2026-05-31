@@ -1,0 +1,55 @@
+{
+  "ticker": "MSFT",
+  "company_name": "Microsoft Corporation",
+  "sector": "Technology",
+  "overall_sentiment": "neutral",
+  "average_score": 0.05,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily consists of financial data and accounting information, with no apparent emotional or sensational language that would indicate a strong positive or negative sentiment.",
+      "chunk_id": "MSFT_10-K_0000950170-25-100235_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily consists of financial data and accounting information, with no apparent positive or negative tone that would influence the sentiment score.",
+      "chunk_id": "MSFT_10-K_0000950170-25-100235_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and does not contain any overtly positive or negative language, resulting in a neutral sentiment.",
+      "chunk_id": "MSFT_10-K_0000950170-25-100235_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and accounting information, with no overtly positive or negative language that would significantly impact sentiment.",
+      "chunk_id": "MSFT_10-K_0000950170-25-100235_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard SEC filing with no overtly positive or negative language, but does contain some financial data and transactions that slightly tilt the sentiment towards neutrality.",
+      "chunk_id": "MSFT_10-K_0000950170-25-100235_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:50:07.331545"
+}

@@ -1,0 +1,55 @@
+{
+  "ticker": "JNJ",
+  "company_name": "Johnson & Johnson",
+  "sector": "Healthcare",
+  "overall_sentiment": "neutral",
+  "average_score": 0.02,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial instrument details and hedging activities, lacking any explicit positive or negative sentiment.",
+      "chunk_id": "JNJ_10-K_0000200406-26-000016_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and hedging activities, without expressing any overtly positive or negative sentiments about Johnson & Johnson's business performance or prospects.",
+      "chunk_id": "JNJ_10-K_0000200406-26-000016_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily consists of financial data and notes due dates, lacking any explicit positive or negative language that would influence the sentiment score.",
+      "chunk_id": "JNJ_10-K_0000200406-26-000016_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The filing excerpt appears to be a routine disclosure of financial information, without any notable positive or negative sentiments expressed.",
+      "chunk_id": "JNJ_10-K_0000200406-26-000016_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and valuation methods, without expressing any sentiment that could be interpreted as positive or negative.",
+      "chunk_id": "JNJ_10-K_0000200406-26-000016_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:52:10.295102"
+}

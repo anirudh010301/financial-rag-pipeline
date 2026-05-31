@@ -1,0 +1,55 @@
+{
+  "ticker": "AAPL",
+  "company_name": "Apple Inc.",
+  "sector": "Technology",
+  "overall_sentiment": "neutral",
+  "average_score": 0.03,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily consists of financial data and disclosures, with no overtly positive or negative language, resulting in a neutral sentiment.",
+      "chunk_id": "AAPL_10-K_0000320193-25-000079_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The filing excerpt primarily consists of standard SEC formatting and company information, with no overtly positive or negative language that would significantly impact financial implications.",
+      "chunk_id": "AAPL_10-K_0000320193-25-000079_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on regulatory compliance and financial data, without expressing any emotional tone or bias towards Apple Inc.'s performance or prospects.",
+      "chunk_id": "AAPL_10-K_0000320193-25-000079_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt provides general information about Apple's business and products, without expressing any emotional tone or bias towards the company's performance or prospects.",
+      "chunk_id": "AAPL_10-K_0000320193-25-000079_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt presents a factual description of Apple's distribution channels and market competition, without expressing any emotional tone or bias towards the company's performance.",
+      "chunk_id": "AAPL_10-K_0000320193-25-000079_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:49:26.495872"
+}

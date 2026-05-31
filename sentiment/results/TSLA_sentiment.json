@@ -1,0 +1,55 @@
+{
+  "ticker": "TSLA",
+  "company_name": "Tesla Inc.",
+  "sector": "Automotive",
+  "overall_sentiment": "neutral",
+  "average_score": 0.01,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard disclosure of assets and liabilities, without any notable positive or negative financial implications.",
+      "chunk_id": "TSLA_10-K_0001628280-26-003952_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and valuation of securities, without expressing any clear positive or negative sentiments about Tesla's business or operations.",
+      "chunk_id": "TSLA_10-K_0001628280-26-003952_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard financial disclosure of debt and credit agreements, without any notable positive or negative implications for Tesla's financial performance.",
+      "chunk_id": "TSLA_10-K_0001628280-26-003952_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on reporting equity incentive plan information, with no overtly positive or negative language that would significantly impact sentiment.",
+      "chunk_id": "TSLA_10-K_0001628280-26-003952_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a routine disclosure of performance share milestones, lacking any significant financial implications or emotional tone.",
+      "chunk_id": "TSLA_10-K_0001628280-26-003952_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:51:29.082527"
+}

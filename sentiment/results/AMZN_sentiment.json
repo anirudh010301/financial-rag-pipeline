@@ -1,0 +1,55 @@
+{
+  "ticker": "AMZN",
+  "company_name": "Amazon.com Inc.",
+  "sector": "E-Commerce",
+  "overall_sentiment": "neutral",
+  "average_score": 0.15,
+  "sentiment_counts": {
+    "positive": 1,
+    "negative": 0,
+    "neutral": 4
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a technical disclosure of financial information, lacking any language that would suggest a positive or negative tone.",
+      "chunk_id": "AMZN_10-K_0001018724-26-000004_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a routine disclosure of senior unsecured notes, without any language that suggests a positive or negative financial implication.",
+      "chunk_id": "AMZN_10-K_0001018724-26-000004_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The filing excerpt primarily focuses on financial data and legal matters, without expressing any overtly positive or negative sentiment.",
+      "chunk_id": "AMZN_10-K_0001018724-26-000004_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "positive",
+      "score": 0.7,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily discusses Amazon's financial performance and growth, indicating a generally positive tone.",
+      "chunk_id": "AMZN_10-K_0001018724-26-000004_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard SEC filing table of contents and does not contain any language that suggests a positive or negative financial sentiment.",
+      "chunk_id": "AMZN_10-K_0001018724-26-000004_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:50:28.139665"
+}

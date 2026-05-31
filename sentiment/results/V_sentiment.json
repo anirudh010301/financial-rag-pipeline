@@ -1,0 +1,55 @@
+{
+  "ticker": "V",
+  "company_name": "Visa Inc.",
+  "sector": "Fintech",
+  "overall_sentiment": "neutral",
+  "average_score": 0.01,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard disclosure of preferred stock information, without any notable financial implications or sentiment-inducing language.",
+      "chunk_id": "V_10-K_0001403161-25-000089_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a technical disclosure of financial instruments and fair value measurements, lacking any emotional or evaluative language that would indicate a positive or negative sentiment.",
+      "chunk_id": "V_10-K_0001403161-25-000089_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a routine disclosure of senior notes, with no apparent financial implications or emotional tone.",
+      "chunk_id": "V_10-K_0001403161-25-000089_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and risk disclosure, without expressing any overtly positive or negative sentiment.",
+      "chunk_id": "V_10-K_0001403161-25-000089_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on historical litigation settlements, which do not convey strong positive or negative sentiment about Visa's financial performance.",
+      "chunk_id": "V_10-K_0001403161-25-000089_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:52:30.319529"
+}

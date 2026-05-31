@@ -1,0 +1,55 @@
+{
+  "ticker": "GOOGL",
+  "company_name": "Alphabet Inc.",
+  "sector": "Technology",
+  "overall_sentiment": "neutral",
+  "average_score": 0.02,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and disclosure, without expressing any overtly positive or negative sentiments about Alphabet Inc.'s performance or prospects.",
+      "chunk_id": "GOOGL_10-K_0001652044-26-000018_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard financial reporting table, providing information on fair value measurements and inputs without expressing any emotional tone or bias.",
+      "chunk_id": "GOOGL_10-K_0001652044-26-000018_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily focuses on financial reporting and accounting standards, without expressing any overtly positive or negative sentiments about Alphabet Inc.'s business or operations.",
+      "chunk_id": "GOOGL_10-K_0001652044-26-000018_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard reporting of foreign exchange contracts and hedging activities, without any notable positive or negative financial implications.",
+      "chunk_id": "GOOGL_10-K_0001652044-26-000018_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily consists of financial data and notes, without any explicit positive or negative language, indicating a neutral sentiment.",
+      "chunk_id": "GOOGL_10-K_0001652044-26-000018_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:49:46.491762"
+}

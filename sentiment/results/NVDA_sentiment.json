@@ -1,0 +1,55 @@
+{
+  "ticker": "NVDA",
+  "company_name": "NVIDIA Corporation",
+  "sector": "Semiconductors",
+  "overall_sentiment": "neutral",
+  "average_score": 0.01,
+  "sentiment_counts": {
+    "positive": 0,
+    "negative": 0,
+    "neutral": 5
+  },
+  "chunk_results": [
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard financial disclosure, without any language that suggests a positive or negative sentiment towards NVIDIA Corporation's financial performance or prospects.",
+      "chunk_id": "NVDA_10-K_0001045810-26-000021_2",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.05,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard SEC filing, providing financial information and segment data without expressing any overtly positive or negative sentiments about NVIDIA's performance or prospects.",
+      "chunk_id": "NVDA_10-K_0001045810-26-000021_3",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard financial disclosure, without any language that suggests a positive or negative sentiment towards NVIDIA Corporation's business or prospects.",
+      "chunk_id": "NVDA_10-K_0001045810-26-000021_4",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt appears to be a standard SEC filing disclosure, lacking any language that would indicate a positive or negative financial implication.",
+      "chunk_id": "NVDA_10-K_0001045810-26-000021_5",
+      "filing_type": "10-K"
+    },
+    {
+      "sentiment": "neutral",
+      "score": 0.0,
+      "key_phrase": "n/a",
+      "reason": "The excerpt primarily provides information about social media channels and forward-looking statements, without expressing any explicit positive or negative sentiment towards NVIDIA's financial performance or prospects.",
+      "chunk_id": "NVDA_10-K_0001045810-26-000021_6",
+      "filing_type": "10-K"
+    }
+  ],
+  "analyzed_at": "2026-05-31T16:51:08.668327"
+}
