@@ -11,6 +11,9 @@ import os
 import chromadb
 from chromadb.utils.embedding_functions import ONNXMiniLM_L6_V2
 from dotenv import load_dotenv
+import sys
+import os
+sys.path.append(os.path.dirname(__file__))
 from llm import call_llm
 
 # ============================================================
