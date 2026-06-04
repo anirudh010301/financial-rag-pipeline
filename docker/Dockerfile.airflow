@@ -1,0 +1,22 @@
+# ============================================================
+# Dockerfile.airflow
+# Lightweight Airflow image
+# Note: We use BashOperator so Airflow only needs
+# to run bash commands — not our full Python stack
+# ============================================================
+
+FROM apache/airflow:2.10.5
+
+USER root
+
+# Install only what's needed to run bash commands
+RUN apt-get update && apt-get install -y \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+USER airflow
+
+# Only install packages Airflow itself needs
+RUN pip install --no-cache-dir \
+    psycopg2-binary==2.9.9 \
+    python-dotenv==1.0.1

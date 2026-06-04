@@ -1,0 +1,12 @@
+fastapi==0.109.2
+uvicorn==0.27.1
+streamlit==1.38.0
+plotly==5.18.0
+pandas==2.2.0
+python-dotenv==1.0.1
+requests==2.31.0
+psycopg2-binary==2.9.9
+chromadb==0.4.22
+ollama==0.1.7
+numpy==1.26.4
+fastembed

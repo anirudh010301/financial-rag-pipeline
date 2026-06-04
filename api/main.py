@@ -263,3 +263,42 @@ def sentiment(request: SentimentRequest):
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+# ============================================================
+# Pipeline trigger endpoints for Airflow
+# ============================================================
+import subprocess
+import sys
+
+@app.post("/pipeline/download")
+def trigger_download():
+    """Triggers SEC filing download"""
+    try:
+        sys.path.insert(0, "/app")
+        from ingestion.sec_downloader import main
+        main()
+        return {"status": "success", "message": "Download complete"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/pipeline/process")
+def trigger_process():
+    """Triggers document processing"""
+    try:
+        sys.path.insert(0, "/app")
+        from processing.document_processor import main
+        main()
+        return {"status": "success", "message": "Processing complete"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/pipeline/embed")
+def trigger_embed():
+    """Triggers embedding update"""
+    try:
+        sys.path.insert(0, "/app")
+        from vectordb.embed_and_store import main
+        main()
+        return {"status": "success", "message": "Embedding complete"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

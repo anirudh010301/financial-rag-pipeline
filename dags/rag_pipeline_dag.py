@@ -1,20 +1,21 @@
 # ============================================================
 # rag_pipeline_dag.py
 # Airflow DAG for our Financial RAG Pipeline
-# Uses BashOperator to run scripts as shell commands
-# This is more reliable than importing Python functions
+# Uses HTTP requests to trigger FastAPI endpoints
+# This is the production-grade approach — Airflow orchestrates,
+# FastAPI executes. Clean separation of concerns.
 # ============================================================
 
 from airflow import DAG
-from airflow.operators.bash import BashOperator
+from airflow.operators.python import PythonOperator
 from datetime import datetime, timedelta
-import os
+import requests
 
 # ============================================================
-# Project root path
+# FastAPI URL
+# Inside Docker, services talk to each other by service name
 # ============================================================
-PROJECT_ROOT = "/Users/addaanirudh/Documents/financial-rag-pipeline"
-VENV_PYTHON = f"{PROJECT_ROOT}/venv/bin/python"
+FASTAPI_URL = "http://fastapi:8000"
 
 # ============================================================
 # Default arguments
@@ -29,6 +30,27 @@ default_args = {
 }
 
 # ============================================================
+# Task functions — call FastAPI endpoints
+# ============================================================
+def download_filings():
+    """Triggers SEC filing download via FastAPI"""
+    response = requests.post(f"{FASTAPI_URL}/pipeline/download", timeout=600)
+    response.raise_for_status()
+    print(f"✅ Download complete: {response.json()}")
+
+def process_documents():
+    """Triggers document processing via FastAPI"""
+    response = requests.post(f"{FASTAPI_URL}/pipeline/process", timeout=600)
+    response.raise_for_status()
+    print(f"✅ Processing complete: {response.json()}")
+
+def update_embeddings():
+    """Triggers embedding update via FastAPI"""
+    response = requests.post(f"{FASTAPI_URL}/pipeline/embed", timeout=600)
+    response.raise_for_status()
+    print(f"✅ Embedding complete: {response.json()}")
+
+# ============================================================
 # Define the DAG
 # ============================================================
 with DAG(
@@ -41,34 +63,23 @@ with DAG(
     tags=['rag', 'sec', 'financial']
 ) as dag:
 
-    # ============================================================
-    # TASK 1: Download SEC filings
-    # ============================================================
-    task_download = BashOperator(
+    # Task 1: Download SEC filings
+    task_download = PythonOperator(
         task_id='download_sec_filings',
-        bash_command=f'cd {PROJECT_ROOT} && {VENV_PYTHON} ingestion/sec_downloader.py',
-        doc_md="Downloads latest SEC filings from EDGAR for all 10 companies"
+        python_callable=download_filings
     )
 
-    # ============================================================
-    # TASK 2: Process documents into chunks
-    # ============================================================
-    task_process = BashOperator(
+    # Task 2: Process documents
+    task_process = PythonOperator(
         task_id='process_documents',
-        bash_command=f'cd {PROJECT_ROOT} && {VENV_PYTHON} processing/document_processor.py',
-        doc_md="Reads raw SEC filings, cleans text and splits into chunks"
+        python_callable=process_documents
     )
 
-    # ============================================================
-    # TASK 3: Update ChromaDB embeddings
-    # ============================================================
-    task_embed = BashOperator(
+    # Task 3: Update embeddings
+    task_embed = PythonOperator(
         task_id='update_embeddings',
-        bash_command=f'cd {PROJECT_ROOT} && {VENV_PYTHON} vectordb/embed_and_store.py',
-        doc_md="Converts chunks to embeddings and stores in ChromaDB"
+        python_callable=update_embeddings
     )
 
-    # ============================================================
-    # Task order: download → process → embed
-    # ============================================================
+    # Task order
     task_download >> task_process >> task_embed

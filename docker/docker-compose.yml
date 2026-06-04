@@ -1,6 +1,40 @@
+# ============================================================
+# docker-compose.yml
+# Full stack for Financial RAG Pipeline
+# ============================================================
+
+x-airflow-common: &airflow-common
+  build:
+    context: ..
+    dockerfile: docker/Dockerfile.airflow
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://rag_user:rag_password@postgres:5432/airflow_db
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_FOLDER: /app/dags
+    AIRFLOW__CORE__FERNET_KEY: "ZmDfcTF7_60GrrY167zsiPd67pEvs0aGOv2oasOM1Pg="
+    AIRFLOW__WEBSERVER__SECRET_KEY: "financial_rag_pipeline_secret_key_2024"
+    OLLAMA_BASE_URL: http://host.docker.internal:11434
+    POSTGRES_USER: rag_user
+    POSTGRES_PASSWORD: rag_password
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: 5433
+    POSTGRES_DB: rag_db
+  volumes:
+    - ../dags:/app/dags
+    - ../ingestion:/app/ingestion
+    - ../processing:/app/processing
+    - ../vectordb:/app/vectordb
+    - ../logs:/app/logs
+  depends_on:
+    postgres:
+      condition: service_healthy
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
 services:
   # ============================================================
-  # PostgreSQL for Airflow backend
+  # PostgreSQL
   # ============================================================
   postgres:
     image: postgres:15
@@ -18,6 +52,80 @@ services:
       test: ["CMD", "pg_isready", "-U", "rag_user"]
       interval: 5s
       retries: 5
+
+  # ============================================================
+  # Airflow Webserver
+  # ============================================================
+  airflow-webserver:
+    <<: *airflow-common
+    container_name: rag_airflow_webserver
+    command: webserver
+    ports:
+      - "8081:8080"
+    restart: always
+
+  # ============================================================
+  # Airflow Scheduler
+  # ============================================================
+  airflow-scheduler:
+    <<: *airflow-common
+    container_name: rag_airflow_scheduler
+    command: scheduler
+    restart: always
+
+  # ============================================================
+  # Airflow Init
+  # ============================================================
+  airflow-init:
+    <<: *airflow-common
+    container_name: rag_airflow_init
+    command: >
+      bash -c "airflow db migrate && airflow users create --username admin --firstname admin --lastname admin --role Admin --email admin@example.com --password admin"
+    restart: on-failure
+
+  # ============================================================
+  # FastAPI
+  # ============================================================
+  fastapi:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: rag_fastapi
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../:/app
+      - ../vectordb/chroma_db:/app/vectordb/chroma_db
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: llama3
+      CHROMA_DB_PATH: /app/vectordb/chroma_db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # ============================================================
+  # Streamlit Dashboard
+  # ============================================================
+  streamlit:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: rag_streamlit
+    command: streamlit run dashboard/app.py --server.port 8501
+    ports:
+      - "8501:8501"
+    volumes:
+      - ../:/app
+    environment:
+      API_URL: http://fastapi:8000
+    depends_on:
+      - fastapi
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
 volumes:
   postgres_data:

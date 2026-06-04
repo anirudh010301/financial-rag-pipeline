@@ -57,7 +57,9 @@ st.markdown("""
 # ============================================================
 # STEP 3: API configuration
 # ============================================================
-API_URL = "http://localhost:8000"
+import os
+API_URL = os.getenv("API_URL", "http://localhost:8000")
+
 
 # ============================================================
 # STEP 4: Helper functions to call our FastAPI
